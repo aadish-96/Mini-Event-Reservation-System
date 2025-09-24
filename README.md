@@ -82,8 +82,6 @@ Configure API base URL in:
 2. **Update CORS policy** to allow `http://localhost:4200`
 3. **Start services with HTTP**
 
-## Recent Improvements
-
 ### 🔐 Enhanced Authentication & Security
 
 - **Improved Refresh Token Logic**: Prevents multiple concurrent refresh requests
