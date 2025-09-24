@@ -1,0 +1,103 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0 fw-bold text-dark">
+    <i class="bi bi-plus-circle me-2"></i>
+    Add New Event
+  </h1>
+  <button class="btn btn-outline-secondary" (click)="cancel()">
+    <i class="bi bi-arrow-left me-2"></i>
+    Back to Events
+  </button>
+</div>
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card">
+      <div class="card-body p-4">
+        @if (errorMessage()) {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          {{ errorMessage() }}
+          <button type="button" class="btn-close" (click)="clearError()" aria-label="Close"></button>
+        </div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+          <div class="mb-3">
+            <label for="title" class="form-label fw-medium">Event Title</label>
+            <input type="text" class="form-control" id="title" formControlName="title" placeholder="Enter event title"
+              [class.is-invalid]="form.get('title')?.invalid && form.get('title')?.touched" autofocus>
+            @if (form.get('title')?.touched && form.get('title')?.invalid) {
+            <div class="invalid-feedback">
+              @if (form.get('title')?.errors?.['required']) {
+              Event title is required
+              }
+              @if (form.get('title')?.errors?.['minlength']) {
+              Title must be at least 2 characters
+              }
+            </div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label for="startDate" class="form-label fw-medium">Start Date</label>
+            <app-date-picker inputId="startDate" formControlName="startDate"
+              [invalid]="form.get('startDate')?.invalid && form.get('startDate')?.touched"></app-date-picker>
+            @if (form.get('startDate')?.touched && form.get('startDate')?.invalid) {
+            <div class="invalid-feedback">
+              Start date is required
+            </div>
+            }
+          </div>
+
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="price" class="form-label fw-medium">Price ($)</label>
+                <input type="text" class="form-control" id="price" formControlName="price" placeholder="0.00"
+                  (focus)="onPriceFocus()" (input)="onPriceInput($event)"
+                  [class.is-invalid]="form.get('price')?.invalid && form.get('price')?.touched">
+                @if (form.get('price')?.touched && form.get('price')?.invalid) {
+                <div class="invalid-feedback">
+                  @if (form.get('price')?.errors?.['required']) {
+                  Price is required
+                  }
+                  @if (form.get('price')?.errors?.['min']) {
+                  Price must be 0 or greater
+                  }
+                </div>
+                }
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="seatsAvailable" class="form-label fw-medium">Seats Available</label>
+                <input type="text" class="form-control" id="seatsAvailable" formControlName="seatsAvailable"
+                  placeholder="0" (focus)="onSeatsFocus()" (input)="onSeatsInput($event)"
+                  [class.is-invalid]="form.get('seatsAvailable')?.invalid && form.get('seatsAvailable')?.touched">
+                @if (form.get('seatsAvailable')?.touched && form.get('seatsAvailable')?.invalid) {
+                <div class="invalid-feedback">
+                  @if (form.get('seatsAvailable')?.errors?.['required']) {
+                  Seats available is required
+                  }
+                  @if (form.get('seatsAvailable')?.errors?.['min']) {
+                  Seats must be 0 or greater
+                  }
+                </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex gap-3 justify-content-end mt-4">
+            <button type="button" class="btn btn-outline-secondary px-4 py-2" (click)="cancel()">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary px-3 py-2" [disabled]="form.invalid || isLoading()">
+              <span style="color: white; font-weight: 500;">Create Event</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

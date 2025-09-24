@@ -1,0 +1,160 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0 fw-bold text-dark">
+    <i class="bi bi-calendar-event me-2"></i>
+    Events
+  </h1>
+  @if (canAddEvent) {
+  <button class="btn btn-primary" routerLink="/add-event">
+    <i class="bi bi-plus-circle me-2"></i>
+    Add New Event
+  </button>
+  }
+</div>
+
+<!-- Filters -->
+<div class="card mb-4">
+  <div class="card-body">
+    <form [formGroup]="filterForm">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="searchTerm" class="form-label">Search Events</label>
+          <div class="position-relative">
+            <input type="text" class="form-control pe-5" id="searchTerm" formControlName="searchTerm"
+              placeholder="Search by title..." autofocus />
+            @if (filterForm.get('searchTerm')?.value) {
+            <button type="button"
+              class="btn btn-link position-absolute end-0 top-50 translate-middle-y me-2 p-0 text-muted"
+              (click)="clearSearch()" style="border: none; background: none; font-size: 0.8rem; transition: color 0.2s;"
+              title="Clear search" onmouseover="this.style.color='#dc3545'" onmouseout="this.style.color='#6c757d'">
+              <i class="bi bi-x-circle-fill"></i>
+            </button>
+            }
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+@if (errorMessage()) {
+<div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+  <i class="bi bi-exclamation-triangle-fill me-2"></i>
+  {{ errorMessage() }}
+  <button type="button" class="btn-close" (click)="clearError()" aria-label="Close"></button>
+</div>
+}
+
+@if (events() && events().length) {
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Title</th>
+            <th>Start Date</th>
+            <th>Price</th>
+            <th>Seats Available</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (e of events(); track e.id) {
+          <tr>
+            <td class="fw-medium">{{ e.title }}</td>
+            <td>{{ e.startDate | date: 'MMM dd, yyyy' }}</td>
+            <td class="text-success fw-medium">{{ e.price | currency }}</td>
+            <td>
+              <span class="badge"
+                [class]="e.seatsAvailable > 10 ? 'bg-success' : e.seatsAvailable > 0 ? 'bg-warning' : 'bg-danger'">
+                {{ e.seatsAvailable }}
+              </span>
+            </td>
+            <td>
+              @if (e.seatsAvailable > 0) {
+              <form [formGroup]="getReservationForm(e.id)">
+                <div class="d-flex gap-2 align-items-center">
+                  <input class="form-control form-control-sm" formControlName="userName" placeholder="Your name"
+                    style="width: 150px;" />
+                  @if (getReservationForm(e.id).get('userName')?.value &&
+                  getReservationForm(e.id).get('userName')?.value.trim().length >= 2) {
+                  <button class="btn btn-primary btn-sm" (click)="reserve(e)" [disabled]="isReserving()">
+                    @if (!isReserving()) {
+                    <span>Reserve</span>
+                    }
+                    @if (isReserving()) {
+                    <span>
+                      <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                      Reserving...
+                    </span>
+                    }
+                  </button>
+                  } @else {
+                  <button class="btn btn-outline-secondary btn-sm" disabled>
+                    Reserve
+                  </button>
+                  }
+                </div>
+                @if (isFormTouched(e.id) && isFormInvalid(e.id)) {
+                <div class="text-danger small mt-1">
+                  Enter your name (min 2 chars)
+                </div>
+                }
+              </form>
+              } @else {
+              <span class="text-muted small">
+                <i class="bi bi-x-circle me-1"></i>
+                No seats available
+              </span>
+              }
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination -->
+@if (pagedResult() && pagedResult()!.totalPages > 1) {
+<nav aria-label="Events pagination" class="mt-4">
+  <div class="d-flex justify-content-between align-items-center">
+    <div class="text-muted">
+      Showing {{ (pagedResult()!.page - 1) * pagedResult()!.pageSize + 1 }} to
+      {{ Math.min(pagedResult()!.page * pagedResult()!.pageSize, pagedResult()!.totalCount) }}
+      of {{ pagedResult()!.totalCount }} events
+    </div>
+
+    <ul class="pagination mb-0">
+      <li class="page-item" [class.disabled]="!pagedResult()!.hasPreviousPage">
+        <button class="page-link" (click)="previousPage()" [disabled]="!pagedResult()!.hasPreviousPage">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+      </li>
+
+      @for (page of getPageNumbers(); track page) {
+      <li class="page-item" [class.active]="page === pagedResult()!.page">
+        <button class="page-link" (click)="goToPage(page)">
+          {{ page }}
+        </button>
+      </li>
+      }
+
+      <li class="page-item" [class.disabled]="!pagedResult()!.hasNextPage">
+        <button class="page-link" (click)="nextPage()" [disabled]="!pagedResult()!.hasNextPage">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>
+}
+} @else {
+<div class="card">
+  <div class="card-body text-center py-5">
+    <h5 class="text-muted">No events found</h5>
+    <p class="text-muted mb-0">There are currently no events available.</p>
+  </div>
+</div>
+}

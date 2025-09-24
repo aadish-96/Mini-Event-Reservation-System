@@ -1,0 +1,54 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="overlayGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8f9fa;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#e9ecef;stop-opacity:0.2" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background gradient -->
+  <rect width="100%" height="100%" fill="url(#bgGradient)"/>
+  
+  <!-- Overlay gradient -->
+  <rect width="100%" height="100%" fill="url(#overlayGradient)"/>
+  
+  <!-- Decorative circles -->
+  <circle cx="200" cy="200" r="80" fill="rgba(255,255,255,0.1)" />
+  <circle cx="1720" cy="300" r="120" fill="rgba(255,255,255,0.08)" />
+  <circle cx="300" cy="800" r="60" fill="rgba(255,255,255,0.12)" />
+  <circle cx="1600" cy="900" r="100" fill="rgba(255,255,255,0.06)" />
+  <circle cx="100" cy="600" r="40" fill="rgba(255,255,255,0.15)" />
+  <circle cx="1800" cy="700" r="70" fill="rgba(255,255,255,0.1)" />
+  
+  <!-- Subtle grid pattern -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+  
+  <!-- Event-themed icons (subtle) -->
+  <g opacity="0.1">
+    <!-- Calendar icon -->
+    <rect x="400" y="150" width="60" height="50" rx="5" fill="white"/>
+    <rect x="410" y="160" width="40" height="30" rx="2" fill="none" stroke="white" stroke-width="2"/>
+    <rect x="420" y="170" width="20" height="2" fill="white"/>
+    <rect x="420" y="175" width="20" height="2" fill="white"/>
+    <rect x="420" y="180" width="15" height="2" fill="white"/>
+    
+    <!-- Ticket icon -->
+    <rect x="1400" y="200" width="80" height="40" rx="20" fill="white"/>
+    <circle cx="1400" cy="220" r="8" fill="url(#bgGradient)"/>
+    <circle cx="1480" cy="220" r="8" fill="url(#bgGradient)"/>
+    
+    <!-- Users icon -->
+    <circle cx="500" cy="800" r="15" fill="white"/>
+    <circle cx="520" cy="800" r="15" fill="white"/>
+    <circle cx="510" cy="820" r="12" fill="white"/>
+  </g>
+</svg>

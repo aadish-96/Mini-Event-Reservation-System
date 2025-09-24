@@ -1,0 +1,46 @@
+# Ignore build artifacts
+**/bin/
+**/obj/
+
+# Node modules (frontend)
+**/node_modules/
+
+# VS/IDE files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.ide
+
+# JetBrains
+.idea/
+*.iml
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# env files
+.env
+.env.*
+
+# Coverage
+coverage/
+
+# Visual Studio Code
+.vscode/
+
+# Others
+*.tmp
+*.temp
+
+# Lockfiles (optional to keep)
+# package-lock.json
+# yarn.lock

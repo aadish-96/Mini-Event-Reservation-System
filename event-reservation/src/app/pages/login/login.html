@@ -1,0 +1,111 @@
+<div class="d-flex justify-content-center align-items-center vh-100"
+	style="background-image: url('/bg.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; overflow: hidden;">
+	<div class="row justify-content-center w-100 mx-2">
+		<div class="col-md-5 col-lg-3">
+			<div class="card shadow-lg border-0 bg-white bg-opacity-90">
+				<div class="card-body p-4">
+					<div class="text-center mb-3">
+						<i class="bi bi-calendar-event text-primary" style="font-size: 2.5rem;"></i>
+						<h2 class="mt-2 mb-1 fw-bold text-dark">Welcome Back</h2>
+						<p class="text-muted small">Sign in to your account</p>
+					</div>
+
+					@if (errorMessage()) {
+					<div class="alert alert-danger alert-dismissible fade show" role="alert">
+						<i class="bi bi-exclamation-triangle-fill me-2"></i>
+						{{ errorMessage() }}
+						<button type="button" class="btn-close" (click)="clearError()" aria-label="Close"></button>
+					</div>
+					}
+
+					@if (successMessage()) {
+					<div class="alert alert-success alert-dismissible fade show" role="alert">
+						<i class="bi bi-check-circle-fill me-2"></i>
+						{{ successMessage() }}
+						<button type="button" class="btn-close" (click)="clearSuccess()" aria-label="Close"></button>
+					</div>
+					}
+					<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+						<div class="mb-2">
+							<label for="userName" class="form-label fw-medium">Username</label>
+							<input type="text" class="form-control" id="userName" formControlName="userName"
+								placeholder="Enter your username"
+								[class.is-invalid]="form.get('userName')?.invalid && form.get('userName')?.touched"
+								autocomplete="username" autofocus>
+							@if (form.get('userName')?.touched && form.get('userName')?.invalid) {
+							<div class="invalid-feedback">
+								@if (form.get('userName')?.errors?.['required']) {
+								Username is required
+								}
+								@if (form.get('userName')?.errors?.['minlength']) {
+								Username must be at least 2 characters
+								}
+							</div>
+							}
+						</div>
+
+						<div class="mb-3">
+							<label for="password" class="form-label fw-medium">Password</label>
+							<div class="input-group">
+								<input [type]="showPassword ? 'text' : 'password'" class="form-control" id="password"
+									formControlName="password" placeholder="Enter your password"
+									[class.is-invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+									autocomplete="current-password">
+								<button class="btn btn-outline-secondary" type="button"
+									(click)="togglePasswordVisibility()"
+									[attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+									<i class="bi" [class.bi-eye]="!showPassword"
+										[class.bi-eye-slash]="showPassword"></i>
+								</button>
+							</div>
+							@if (form.get('password')?.touched && form.get('password')?.invalid) {
+							<div class="invalid-feedback d-block">
+								@if (form.get('password')?.errors?.['required']) {
+								Password is required
+								}
+								@if (form.get('password')?.errors?.['minlength']) {
+								Password must be at least 6 characters
+								}
+							</div>
+							}
+						</div>
+
+						<button type="submit" class="btn btn-primary w-100 fw-semibold"
+							[disabled]="form.invalid || isLoading() || successMessage()">
+							@if (!isLoading()) {
+							<span>
+								<i class="bi bi-box-arrow-in-right me-2"></i>
+								Sign In
+							</span>
+							}
+							@if (isLoading()) {
+							<span>
+								<span class="spinner-border spinner-border-sm me-2" role="status"
+									aria-hidden="true"></span>
+								Signing In...
+							</span>
+							}
+						</button>
+					</form>
+
+					<div class="text-center mt-3">
+						<small class="text-muted">
+							Demo credentials:<br>
+							@for (user of demoUsers(); track user.userName) {
+							<div class="mb-1">
+								<strong>{{ user.displayName }}:</strong> {{ user.userName }} / {{ user.password }}
+							</div>
+							}
+							@if (demoUsers().length === 0) {
+							<div class="text-warning">
+								<i class="bi bi-exclamation-triangle me-1"></i>
+								Demo users not available
+							</div>
+							}
+						</small>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
